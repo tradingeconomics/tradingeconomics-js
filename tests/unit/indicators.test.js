@@ -72,3 +72,10 @@ describe('getHistoricalLatest', () => {
         expect(nodeFetch).toHaveBeenCalledWith(B + '/historical/latest?c=' + TEST_KEY);
     });
 });
+
+describe('getCreditRatingsUpdates', () => {
+    test('no arguments', async () => {
+        await te.getCreditRatingsUpdates();
+        expect(nodeFetch).toHaveBeenCalledWith(B + '/credit-ratings/updates?c=' + TEST_KEY);
+    });
+});
