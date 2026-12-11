@@ -29,7 +29,7 @@
     "node-fetch": "^2.7.0"
   },
   "deprecated": false,
-  "description": "Node.js client for the Trading Economics economic and financial data API. See https://docs.tradingeconomics.com for full documentation.",
+  "description": "Node package on how to access Trading Economics API data.",
   "keywords": [
     "trading-economics",
     "economic-indicators",
