@@ -1,9 +1,10 @@
-# Publishes the tradingeconomics package (./tradingeconomics) to npm on every push to the release branch.
+# Stages the tradingeconomics package (./tradingeconomics) on npm on every push to the release branch.
+# A staged version is not public until a maintainer approves it on npmjs.com (with 2FA).
 #
 # Uses npm trusted publishing (OIDC): npm trusts this workflow directly, so no npm token is stored
 # in GitHub and nothing expires. It must be enabled once on npmjs.com for this repository and this
 # workflow file (npm-publish.yml).
-# Docs: https://docs.npmjs.com/trusted-publishers
+# Docs: https://docs.npmjs.com/trusted-publishers, https://docs.npmjs.com/staged-publishing
 
 name: Publish TradingEconomics Node.js Package to NPM
 
@@ -29,13 +30,14 @@ jobs:
           node-version: 24.x
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      # trusted publishing needs npm 11.5.1 or later
-      - run: npm install -g npm@^11.5.1
+      # staged publishing needs npm 11.15.0 or later
+      - run: npm install -g npm@^11.15.0
       - run: npm --version
       - run: npm ci
       # no NODE_AUTH_TOKEN: npm detects the OIDC environment and authenticates with it.
       # Provenance (a public record linking the package to this commit) is generated automatically.
-      - run: npm publish
+      # The version is staged, not published: approve it on npmjs.com (Staged Packages) to make it public.
+      - run: npm stage publish
       - uses: act10ns/slack@v1
         with:
           status: ${{ job.status }}
