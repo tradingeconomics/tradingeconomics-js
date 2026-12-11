@@ -1,5 +1,9 @@
-# This workflow will run tests using node and then publish a package to GitHub Packages when a release is created
-# For more information see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+# Publishes the tradingeconomics package (./tradingeconomics) to npm on every push to the release branch.
+#
+# Uses npm trusted publishing (OIDC): npm trusts this workflow directly, so no npm token is stored
+# in GitHub and nothing expires. It must be enabled once on npmjs.com for this repository and this
+# workflow file (npm-publish.yml).
+# Docs: https://docs.npmjs.com/trusted-publishers
 
 name: Publish TradingEconomics Node.js Package to NPM
 
@@ -7,22 +11,31 @@ on:
   push:
     branches: [release]
 
+permissions:
+  id-token: write # lets the job request the OIDC token npm uses to authenticate the publish
+  contents: read
+
 jobs:
   build:
+    # trusted publishing only works on GitHub-hosted runners
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./tradingeconomics
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20.x
+          node-version: 24.x
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@^11.5.1
+      - run: npm --version
       - run: npm ci
+      # no NODE_AUTH_TOKEN: npm detects the OIDC environment and authenticates with it.
+      # Provenance (a public record linking the package to this commit) is generated automatically.
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - uses: act10ns/slack@v1
         with:
           status: ${{ job.status }}

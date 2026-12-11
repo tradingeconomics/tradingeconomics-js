@@ -52,6 +52,11 @@
   ],
   "license": "ISC",
   "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tradingeconomics/tradingeconomics-js.git",
+    "directory": "tradingeconomics"
+  },
   "name": "tradingeconomics",
   "scripts": {
     "start": "./index.js",
