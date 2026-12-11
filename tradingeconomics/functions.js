@@ -131,8 +131,48 @@ function isValid(date_text) {
   }
 }
 
+/*
+  Moves the API key out of the URL and into the Authorization header, so the
+  key does not end up in logs, proxies or error messages that print the URL.
+  Request builders still append `c=<key>`; this removes that parameter (and
+  only that one) and leaves the rest of the URL byte-for-byte unchanged.
+  Returns { url, headers }.
+*/
+function withAuthHeader(url) {
+  const queryStart = url.indexOf('?');
+  if (queryStart < 0) {
+    return { url: url, headers: {} };
+  }
+
+  let key = '';
+  const remaining = [];
+  url.slice(queryStart + 1).split('&').forEach(function (part) {
+    if (part === 'c' || part.indexOf('c=') === 0) {
+      key = part.slice(2);
+    } else if (part !== '') {
+      remaining.push(part);
+    }
+  });
+
+  const cleanUrl = url.slice(0, queryStart) + (remaining.length ? '?' + remaining.join('&') : '');
+
+  try {
+    key = decodeURIComponent(key);
+  } catch (e) {
+    // leave the key as it was if it is not valid percent-encoding
+  }
+
+  const headers = key ? { Authorization: key } : {};
+  return { url: cleanUrl, headers: headers };
+}
+
+function authorizedFetch(url) {
+  const request = withAuthHeader(url);
+  return fetch(request.url, { headers: request.headers });
+}
+
 function makeTheRequest(Data) {
-  return fetch(Data)
+  return authorizedFetch(Data)
     .then(handleErrors)
     .then(resetGlobalVariables())   
     .then(function(response) {
@@ -147,4 +187,6 @@ module.exports.checkDates = checkDates;
 module.exports.checkDatesValidity = checkDatesValidity;
 module.exports.checkTime = checkTime;
 module.exports.makeTheRequest = makeTheRequest;
+module.exports.withAuthHeader = withAuthHeader;
+module.exports.authorizedFetch = authorizedFetch;
 module.exports.isValid = isValid;

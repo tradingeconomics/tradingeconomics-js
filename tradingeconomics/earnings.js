@@ -124,8 +124,9 @@ const https = require('https');
 //   }
 
 function makeRequest(url) {
+    const request = func.withAuthHeader(url);
     return new Promise((resolve, reject) => {
-        https.get(url, (response) => {
+        https.get(request.url, { headers: request.headers }, (response) => {
         let data = '';
         response.on('data', (chunk) => {
             data += chunk;
