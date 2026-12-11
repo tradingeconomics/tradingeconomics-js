@@ -63,7 +63,7 @@ TEClient.prototype.connect = function(){
 
 		_this.ws.on('message', function(data){
 			try{
-				var aux = JSON.parse(data);
+				var aux = JSON.parse(data.toString());
 
 				if(aux.topic && aux.topic!='keepalive'){
 					_this.emit('message', aux);
@@ -86,14 +86,9 @@ TEClient.prototype.connect = function(){
 		});
 
 
-		_this.ws.on('error', function(){
-			console.log('ERROR');
-			if(options.reconnect){
-				console.log('Trying to reconnect in ', options.reconnect_timeout);
-				setTimeout(function(){
-					_this.connect();
-				}, options.reconnect_timeout);
-			}
+		// ws emits 'close' after 'error', so reconnecting is left to the 'close' handler
+		_this.ws.on('error', function(err){
+			console.log('ERROR', err && err.message);
 		});
 
 	return _this;
