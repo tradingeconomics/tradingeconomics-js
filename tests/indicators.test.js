@@ -164,6 +164,31 @@ describeIntegration('getHistoricalLatest', () => {
     }, 60000);
 });
 
+describeIntegration('getCreditRatingsUpdates', () => {
+
+    global.country = null;
+    global.indicator = null;
+    global.ticker = null;
+    global.group = null;
+    global.calendar = null;
+
+    beforeEach(() => {
+        return new Promise(resolve => {
+            setTimeout(() => {
+                resolve();
+            }, 3000);
+        });
+    });
+
+    test('get latest credit ratings updates', async () => {
+        a = await te.getCreditRatingsUpdates();
+        b = await fetch('https://api.tradingeconomics.com/credit-ratings/updates?c=');
+        c = await b.json();
+
+        expect(a).toEqual(c);
+    }, 60000);
+});
+
 describeIntegration('getAllCountries', () => {
     beforeEach(() => {
         return new Promise(resolve => {
