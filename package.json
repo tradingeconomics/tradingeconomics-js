@@ -1,5 +1,6 @@
 {
   "name": "nodejs",
+  "private": true,
   "description": "Node.js client for the Trading Economics economic and financial data API. See https://docs.tradingeconomics.com for full documentation.",
   "keywords": [
     "trading-economics",
@@ -52,6 +53,5 @@
     "scripts": {
       "test": "jest"
     }
-  },
-  "version": "2.5.1"
+  }
 }

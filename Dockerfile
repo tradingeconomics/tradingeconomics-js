@@ -1,6 +1,6 @@
-FROM node:alpine
+FROM node:24-alpine
 WORKDIR /tradingeconomics
-COPY examples .
+COPY Examples .
 RUN npm install --save tradingeconomics
 
 
