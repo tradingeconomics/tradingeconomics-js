@@ -68,9 +68,12 @@ describeIntegration('getCmtLastUpdates', () => {
         expect(a).toEqual(c);
     }, 60000);
 
+    // Use a recent date: the API returns 500 when "from" is about six months or more
+    // in the past, so a fixed date would start failing as time goes by.
     test('getCmtLastUpdates with country and start_date arguments', async () => {
-        a = await te.getCmtLastUpdates(country = 'china', start_date = '2022-01-01');
-        b = await fetch('https://api.tradingeconomics.com/comtrade/updates/country/china?c=&from=2022-01-01');
+        const recent = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        a = await te.getCmtLastUpdates(country = 'china', start_date = recent);
+        b = await fetch('https://api.tradingeconomics.com/comtrade/updates/country/china?c=&from=' + recent);
         c = await b.json();
         expect(a).toEqual(c);
     }, 60000);

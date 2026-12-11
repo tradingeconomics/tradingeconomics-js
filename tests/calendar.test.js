@@ -181,6 +181,8 @@ describeIntegration('getCalendarEventsByGroup', () => {
         global.ticker = null;
         global.group = null;
         global.calendar = null;
+        global.start_date = null;
+        global.end_date = null;
 
         return new Promise(resolve => {
             setTimeout(() => {
@@ -189,20 +191,16 @@ describeIntegration('getCalendarEventsByGroup', () => {
         });
     });
 
-    test('getCalendarEventsByGroup with start_date argument', async () => {
-        let a = await te.getCalendarEventsByGroup(group='bonds', start_date='2023-01-01');
-        let b = await fetch('https://api.tradingeconomics.com/calendar/group/bonds/2023-01-01?c=&f=json');
-        let c = await b.json();
-
-        expect(a).toEqual(c);
+    // The API has no single-date form of this endpoint (it returns 404), so the
+    // library rejects these calls without making a request.
+    test('getCalendarEventsByGroup with only start_date argument rejects', async () => {
+        await expect(te.getCalendarEventsByGroup(group='bonds', start_date='2023-01-01'))
+            .rejects.toThrow('start_date and end_date must be used together');
     }, 60000);
 
-    test('getCalendarEventsByGroup with end_date argument', async () => {
-        let a = await te.getCalendarEventsByGroup(group='bonds', end_date='2023-01-01');
-        let b = await fetch('https://api.tradingeconomics.com/calendar/group/bonds/2023-01-01?c=&f=json');
-        let c = await b.json();
-
-        expect(a).toEqual(c);
+    test('getCalendarEventsByGroup with only end_date argument rejects', async () => {
+        await expect(te.getCalendarEventsByGroup(group='bonds', end_date='2023-01-01'))
+            .rejects.toThrow('start_date and end_date must be used together');
     }, 60000);
     
     test('getCalendarEventsByGroup', async () => {

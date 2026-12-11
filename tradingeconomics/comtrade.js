@@ -76,8 +76,11 @@ function getComtrade(){
 
    example:
     getCmtLastUpdates();
-    getCmtLastUpdates(start_date='2022-01-01');
-    getCmtLastUpdates(country = 'china', start_date='2022-01-01' );             
+    getCmtLastUpdates(start_date='2026-11-01');
+    getCmtLastUpdates(country = 'china', start_date='2026-11-01' );
+
+   note: use a recent start_date. The API returns an error (HTTP 500) when it is
+   about six months or more in the past.
 
 ***********************************************************************************/
 function getCmtLastUpdates(){

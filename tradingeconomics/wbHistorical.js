@@ -25,6 +25,7 @@ var getWorldBankHistorical = function(){
 	    // series_code is required: without it the URL had no path or "?", so the
 	    // request could never succeed and the error message exposed the API key
 	    if (!series_code){
+	        func.resetGlobalVariables();
 	        return Promise.reject(new Error("series_code is required, e.g. getWorldBankHistorical(series_code = 'usa.fr.inr.rinr')"));
 	    }
 

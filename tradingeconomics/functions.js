@@ -187,6 +187,7 @@ module.exports.checkDates = checkDates;
 module.exports.checkDatesValidity = checkDatesValidity;
 module.exports.checkTime = checkTime;
 module.exports.makeTheRequest = makeTheRequest;
+module.exports.resetGlobalVariables = resetGlobalVariables;
 module.exports.withAuthHeader = withAuthHeader;
 module.exports.authorizedFetch = authorizedFetch;
 module.exports.isValid = isValid;

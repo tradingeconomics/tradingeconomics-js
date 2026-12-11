@@ -68,9 +68,21 @@ describe('getCalendarEventsByGroup', () => {
         await te.getCalendarEventsByGroup(group = 'bonds');
         expect(nodeFetch).toHaveBeenCalledWith(B + '/calendar/group/bonds/', AUTH);
     });
-    test('with group and start_date', async () => {
-        await te.getCalendarEventsByGroup(group = 'bonds', start_date = '2023-01-01');
-        expect(nodeFetch).toHaveBeenCalledWith(B + '/calendar/group/bonds/2023-01-01', AUTH);
+    test('with group and only start_date: rejects, no request', async () => {
+        await expect(te.getCalendarEventsByGroup(group = 'bonds', start_date = '2023-01-01'))
+            .rejects.toThrow('start_date and end_date must be used together');
+        expect(nodeFetch).not.toHaveBeenCalled();
+    });
+    test('a rejected call does not leak its date into the next call', async () => {
+        await expect(te.getCalendarEventsByGroup(group = 'bonds', start_date = '2023-01-01')).rejects.toThrow();
+        expect(global.start_date).toBeNull();
+        await te.getCalendarEventsByGroup(group = 'bonds');
+        expect(nodeFetch).toHaveBeenCalledWith(B + '/calendar/group/bonds/', AUTH);
+    });
+    test('with group and only end_date: rejects, no request', async () => {
+        await expect(te.getCalendarEventsByGroup(group = 'bonds', end_date = '2023-12-01'))
+            .rejects.toThrow('start_date and end_date must be used together');
+        expect(nodeFetch).not.toHaveBeenCalled();
     });
     test('with group and both dates', async () => {
         await te.getCalendarEventsByGroup(group = 'bonds', start_date = '2023-01-01', end_date = '2023-12-01');

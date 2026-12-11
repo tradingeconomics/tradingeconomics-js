@@ -94,7 +94,8 @@ function getCalendar(){
 
 
 /***************************************************************************************************************  
-    ### Get calendar events by group and country. Group parameter is mandatory. Function returns a rejected promise if group is not a string.
+    ### Get calendar events by group and country. Group parameter is mandatory. Function returns a rejected promise if group is not a string,
+    ### or if only one of start_date and end_date is given (the API needs both).
     ##### parameters:  
         String or list: group, country
         Date: start_date, end_date   
@@ -116,6 +117,12 @@ function getCalendarEventsByGroup(){
         else return new Promise((resolve, reject) => reject(`Error! Wrong group argument: ${group}`));
 
         func.checkDates(start_date, end_date);
+
+        // The API only accepts a date range here: a single date in the path always returns 404
+        if ((start_date != null) !== (end_date != null)) {
+            func.resetGlobalVariables();
+            return Promise.reject(new Error("start_date and end_date must be used together, e.g. getCalendarEventsByGroup(group='bonds', start_date='2023-01-01', end_date='2023-12-01')"));
+        }
 
         if (start_date != null && end_date != null) url += `/${start_date}/${end_date}`;
         else if (start_date === null || end_date === null) url += `/${[start_date, end_date].filter(Boolean).join()}`;  
