@@ -59,6 +59,12 @@ https://docs.tradingeconomics.com
 
 #
 
+## Changelog
+
+https://github.com/tradingeconomics/tradingeconomics-js/blob/main/CHANGELOG.md
+
+#
+
 ## Learn More
 
 https://tradingeconomics.com/analytics/api.aspx

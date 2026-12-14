@@ -103,6 +103,14 @@ https://docs.tradingeconomics.com
 
 #
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes in each version.
+
+When you release, add a section for the new version (the `version` in `tradingeconomics/package.json`) to [CHANGELOG.md](CHANGELOG.md). The release workflow refuses to publish a version that has no section in that file.
+
+#
+
 ## Learn More about our API
 
 https://tradingeconomics.com/api/
